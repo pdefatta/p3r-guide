@@ -57,12 +57,20 @@ Tap the character to open their page. **Change picture** swaps the photo. Under 
 
 It is plain HTML, CSS and JavaScript with no build step. After changing any file, also change `VERSION` in `sw.js`, or phones will keep showing the old copy.
 
-- `data.js`: personas, fusion chart, skills and Shadows
-- `guide.js`, `picks.js`: answers, social links, requests, bosses and recommended personas
-- `fusion.js`: fusion rules
-- `app.js`: the pages
-- `pics.js`: pictures you add yourself
-- `install.js`, `sw.js`, `manifest.webmanifest`: offline support, updates and the Home Screen icon
+- `index.html`: the page layout and styles
+- `js/`: how the guide works
+  - `app.js`: the pages
+  - `fusion.js`: fusion rules
+  - `pics.js`: pictures you add yourself
+  - `install.js`: offline support and updates
+- `data/`: what the guide says
+  - `data.js`: personas, fusion chart, skills and Shadows
+  - `guide.js`: answers, social links, requests and bosses
+  - `picks.js`: recommended personas
+- `icons/`: the Home Screen icon in each size
+- `sw.js`, `manifest.webmanifest`: offline copy and Home Screen settings
+
+Keep `index.html`, `sw.js` and `manifest.webmanifest` in the top folder, or the site and offline mode will stop working. If you add, move or rename a file, update the `FILES` list in `sw.js` too.
 
 ## Credits
 

@@ -1,7 +1,11 @@
-// Change VERSION whenever any file in this folder changes. That is what tells phones to fetch the update.
-const VERSION='2026-12-27b';
+// This file has to stay in the top folder, or it can't cover the whole site.
+// Change VERSION whenever any file of the guide changes. That is what tells phones to fetch the update.
+const VERSION='2026-12-27c';
 const CACHE='p3r-guide-'+VERSION,FONTS='p3r-guide-fonts';
-const FILES=['./','index.html','app.js','data.js','guide.js','picks.js','pics.js','fusion.js','install.js','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','icon-mask-512.png'];
+const FILES=['./','index.html','manifest.webmanifest',
+  'js/app.js','js/fusion.js','js/pics.js','js/install.js',
+  'data/data.js','data/guide.js','data/picks.js',
+  'icons/icon-180.png','icons/icon-192.png','icons/icon-512.png','icons/icon-mask-512.png'];
 const isFont=u=>u.hostname==='fonts.googleapis.com'||u.hostname==='fonts.gstatic.com';
 
 async function saveFonts(){ // the guide still works without these, in the phone's own font

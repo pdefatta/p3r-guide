@@ -222,8 +222,10 @@ function pair(){
   ${r?`<h2>Skills ${esc(r[0])} starts with</h2><ul class="rows paper">${r[5].filter(s=>!s[1]).map(skill).join('')}</ul><h2>Skills you can pass on</h2><p class="lead">From both ingredients. ${cant(r)}</p><ul class="rows paper">${pass(A,B,r).map(skill).join('')||'<li class="empty">Nothing new to inherit.</li>'}</ul>`:''}`;
 }
 const cant=p=>{const no=INH.filter((_,i)=>p[8][i]==='0');return no.length?`${esc(p[0])} can't inherit ${no.join(', ')} skills.`:`${esc(p[0])} can inherit every type.`};
-function pass(A,B,r){const has=new Set(r[5].map(s=>s[0])),seen=new Set;return[...A[5],...B[5]].filter(([s])=>{const e=SKILLS[s][0],i=INH.indexOf(SKEL[e]);if(has.has(s)||seen.has(s)||i>=0&&r[8][i]==='0')return false;seen.add(s);return true})}
-const skill=([s,l])=>{const k=SKILLS[s];return`<li class="skill"><span>${l||''}</span><div><b>${esc(s)}</b> <span class="sub">${SKEL[k[0]]||''}${k[2]?', '+k[2]:''}</span><br><span class="sub">${esc([k[3],k[1]==='Self'?'':k[1]].filter(Boolean).join('. '))}</span></div></li>`};
+function pass(A,B,r){const has=new Set(r[5].map(s=>s[0])),seen=new Set;return[...A[5],...B[5]].filter(([s,l])=>{if(l>99)return false;const e=SKILLS[s][0],i=INH.indexOf(SKEL[e]);if(has.has(s)||seen.has(s)||i>=0&&r[8][i]==='0')return false;seen.add(s);return true})}
+// Level 5217 in the data marks a paired Theurgy, which needs both personas in stock.
+const partner=(s,n)=>PERSONAS.find(p=>p[0]!==n&&p[5].some(x=>x[0]===s&&x[1]>99))[0];
+const skill=([s,l],n)=>{const k=SKILLS[s];if(l>99){const w=partner(s,n);return`<li class="skill"><span></span><div><b>${esc(s)}</b> <span class="sub">Theurgy with <a href="#p-${slug(w)}">${esc(w)}</a></span><br><span class="sub">${esc([SKEL[k[0]],k[3],k[1]].filter(Boolean).join('. '))}</span></div></li>`}return`<li class="skill"><span>${l||''}</span><div><b>${esc(s)}</b> <span class="sub">${SKEL[k[0]]||''}${k[2]?', '+k[2]:''}</span><br><span class="sub">${esc([k[3],k[1]==='Self'?'':k[1]].filter(Boolean).join('. '))}</span></div></li>`};
 let shown=40;
 const recCost=([a,b])=>cost(a)+cost(b);
 function recipeList(name){
@@ -254,7 +256,7 @@ function persona(s){
   `<div class="opts" style="margin-top:0"><button class="btn lite" data-act="own" data-v="${esc(n)}" aria-pressed="${!!S.own[n]}">${S.own[n]?'Remove from mine':'Mark as mine'}</button><button class="btn" data-act="use" data-v="${esc(n)}">Use in Fuse two</button></div>
   <div class="aff">${ELS.map((e,i)=>{const k=RES(res[i]);return`<div class="${k==='Weak'?'w':k&&k!=='Extra'?'g':''}">${e}<b>${k||'-'}</b></div>`}).join('')}</div>
   <section class="paper" style="padding:12px 0">${['Strength','Magic','Endurance','Agility','Luck'].map((x,i)=>`<div class="stat"><span>${x}</span><b>${st[i]}</b><i style="width:${Math.min(100,st[i])}%"></i></div>`).join('')}<p class="sub" style="padding:10px 16px 0">${cant(p)}${heart?` Gives ${esc(heart)} at level ${hl}.`:''}</p></section>
-  <h2>Skills</h2><ul class="rows paper">${sk.map(skill).join('')}</ul>
+  <h2>Skills</h2><ul class="rows paper">${sk.map(x=>skill(x,n)).join('')}</ul>
   <h2>How to fuse</h2>${opts(1)}${maxBox}<div id="out">${recipes(n)}</div>`;
 }
 

@@ -1,5 +1,5 @@
 // Change VERSION whenever any file in this folder changes. That is what tells phones to fetch the update.
-const VERSION='2026-12-27';
+const VERSION='2026-12-27b';
 const CACHE='p3r-guide-'+VERSION,FONTS='p3r-guide-fonts';
 const FILES=['./','index.html','app.js','data.js','guide.js','picks.js','pics.js','fusion.js','install.js','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','icon-mask-512.png'];
 const isFont=u=>u.hostname==='fonts.googleapis.com'||u.hostname==='fonts.gstatic.com';
